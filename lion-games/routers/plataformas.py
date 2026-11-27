@@ -9,11 +9,9 @@ from tags import tags_metadata
 router = APIRouter(prefix="/plataformas", tags=["Plataformas"])
 
 class Plataforma(BaseModel):
-    id: int
     nome: str
 
 class PlataformaCreate(BaseModel):
-    id: int
     nome: str
 
 def get_or_404(plataforma_id: int, db: Session) -> Plataforma:

@@ -3,7 +3,6 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field
 from database import get_db
 from models import Avaliacao, Jogo
-from tags import tags_metadata
 
 router = APIRouter(prefix="/avaliacoes", tags=["Avaliações"])
 
