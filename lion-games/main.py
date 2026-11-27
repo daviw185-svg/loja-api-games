@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 from database import engine, Base
-import models
 from routers import jogos, plataformas, avaliacoes
 from tags import tags_metadata
+from fastapi.middleware.cors import CORSMiddleware
+
 
 app = FastAPI(
     title="Lion Games 🦁",
@@ -12,6 +13,13 @@ app = FastAPI(
 )
 
 Base.metadata.create_all(bind=engine)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.include_router(jogos.router)
 app.include_router(plataformas.router)
